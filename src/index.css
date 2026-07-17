@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+   Fonts
+   PP Neue Montreal (body) loaded from the Webflow CDN.
+   PP Mondwest (serif accent) loaded from a local woff2 file.
+--------------------------------------------------------------------------- */
+@font-face {
+  font-family: 'PP Neue Montreal';
+  src: url('https://assets.website-files.com/6009ec8cda7f305645c9d91b/60176f9bb43e36419997ecfe_PPNeueMontreal-Book.otf')
+    format('opentype');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'PP Neue Montreal';
+  src: url('https://assets.website-files.com/6009ec8cda7f305645c9d91b/60176f9b39c5673e51a86f5a_PPNeueMontreal-Medium.otf')
+    format('opentype');
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'PP Mondwest';
+  src: url('/PPMondwest-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* ---------------------------------------------------------------------------
+   Base
+--------------------------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'PP Neue Montreal', system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background-color: #ffffff;
+  color: #051a24;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---------------------------------------------------------------------------
+   Marquee animation
+--------------------------------------------------------------------------- */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 10s linear infinite;
+}
+
+@media (min-width: 768px) {
+  .animate-marquee {
+    animation: marquee 30s linear infinite;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Fade-in-up scroll animation
+--------------------------------------------------------------------------- */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+/* ---------------------------------------------------------------------------
+   Testimonial carousel card width
+   Full width minus the 48px horizontal padding on mobile, fixed 427.5px on
+   desktop.
+--------------------------------------------------------------------------- */
+.carousel-track {
+  --card-w: calc(100vw - 48px);
+}
+
+@media (min-width: 768px) {
+  .carousel-track {
+    --card-w: 427.5px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Partner section mouse-trail thumbnails: fade out and scale down over 1s.
+--------------------------------------------------------------------------- */
+@keyframes partnerTrailOut {
+  0% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+
+.partner-trail {
+  animation: partnerTrailOut 1000ms ease-out forwards;
+}
